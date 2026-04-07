@@ -1,2 +1,90 @@
-<h2>Welcome! <%= user.name %></h2>
-<a href="/logout">Logout</a>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+    }
+    form input {
+      width: 80%;
+      padding: 10px;
+    }
+    form button {
+      padding: 10px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      margin: 10px 0;
+      display: flex;
+      justify-content: space-between;
+    }
+    a {
+      margin-left: 10px;
+      text-decoration: none;
+      color: red;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="top">
+    <h2>Welcome <%=  user.name.split(" ").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ") %> </h2>
+    <a href="/logout">Logout</a>
+  </div>
+
+  <h3>Add Task</h3>
+
+  <form action="/tasks/add" method="POST">
+    <input name="title" placeholder="Enter task" required>
+    <button type="submit">Add</button>
+  </form>
+
+  <h3>Your Tasks</h3>
+
+  <ul>
+    <% tasks.forEach(task => { %>
+      <li>
+        <span>
+          <% if (task.completed) { %>
+            <strike><%= task.title %></strike>
+          <% } else { %>
+            <%= task.title %>
+          <% } %>
+        </span>
+
+        <span>
+          <a href="/tasks/toggle/<%= task._id %>" style="color: green">✔</a>
+          <a href="/tasks/delete/<%= task._id %>">✖</a>
+        </span>
+      </li>
+    <% }) %>
+  </ul>
+
+</div>
+
+</body>
+</html>

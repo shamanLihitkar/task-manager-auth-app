@@ -38,12 +38,13 @@ exports.login = async (req, res) => {
   // 👉 For now: show token in browser
   res.cookie("token", token);
 
-  //res.redirect("/dashboard")
-  res.send(`
-    <h3>Login Successful</h3>
-    <p>Your Token:</p>
-    <textarea rows="5" cols="60">${token}</textarea>
-    <br><br>
-    <a href="/dashboard">Go to Dashboard</a>
-  `);
+  res.redirect("/dashboard")
+  // res.send(`
+  //   <h3>Login Successful</h3>
+  
+  //   <p>Your Token:</p>
+  //   <textarea rows="5" cols="60">${token}</textarea>
+  //   <br><br>
+  //   <a href="/dashboard">Go to Dashboard</a>
+  // `);
 };

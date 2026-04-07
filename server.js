@@ -1,6 +1,8 @@
 const express = require("express");
 const cookieParser = require("cookie-parser");
 const connectDB = require("./config/db");
+const taskRoutes = require("./routes/taskRoutes");
+
 require("dotenv").config();
 const viewRoutes = require("./routes/viewRoutes");
 const authRoutes = require("./routes/authRoutes");
@@ -18,6 +20,7 @@ app.set("view engine", "ejs");
 // Routes 
 app.use("/", viewRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/tasks", taskRoutes);
 
 // connect database
 connectDB();
